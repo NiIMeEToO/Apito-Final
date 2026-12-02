@@ -3,12 +3,12 @@
   var root=document.documentElement;
   function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v)}catch(e){return null}}
 
-  /* ---------- Torcida (arte do slide 4) ---------- */
+  /* Torcida (arte do slide 4)  */
   var crowd=$('#crowd'),cols=['#F2C200','#fff','#4FCB84','#8CB4FF','#E4572E'],h='';
   for(var r=0;r<9;r++){for(var c=0;c<40;c++){var x=10+c*20+(r%2)*8,y=20+r*27;h+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+cols[(c*7+r*3)%cols.length]+'" opacity=".9"/>'}}
   crowd.innerHTML=h;
 
-  /* ---------- Acessibilidade ---------- */
+  /*  Acessibilidade  */
   var st={theme:store('af-theme')||'system',scale:parseFloat(store('af-scale'))||1,contrast:store('af-contrast')==='1',spacing:store('af-spacing')==='1',motion:store('af-motion')==='1'};
   function apply(){
     if(st.theme==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',st.theme);
@@ -40,7 +40,7 @@
   var mq=window.matchMedia('(prefers-color-scheme: dark)');
   (mq.addEventListener?mq.addEventListener('change',function(){requestAnimationFrame(renderContrast)}):0);
 
-  /* ---------- Contraste (WCAG 2.x) ---------- */
+  /*  Contraste (WCAG 2.x)  */
   function lum(rgb){var a=rgb.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
   function toRGB(css){var p=document.createElement('span');p.style.color=css;document.body.appendChild(p);var c=getComputedStyle(p).color;document.body.removeChild(p);var m=c.match(/[\d.]+/g);return m.slice(0,3).map(Number)}
   function ratio(a,b){var l1=lum(a),l2=lum(b),hi=Math.max(l1,l2),lo=Math.min(l1,l2);return (hi+.05)/(lo+.05)}
@@ -59,7 +59,7 @@
     }).join('');
   }
 
-  /* ---------- Dados ---------- */
+  /*  Dados  */
   var data={
     jogadores:[
       {n:'Pelé',s:'Atacante · Santos',t:'Campeão em 1958, 1962 e 1970',d:'Único jogador a vencer três Copas do Mundo. Fez seu primeiro gol em Copa aos 17 anos.'},
@@ -114,7 +114,7 @@
   $('#featured').innerHTML=cardHtml('jogadores',data.jogadores[0])+cardHtml('jogadores',data.jogadores[1])+cardHtml('clubes',data.clubes[0])+cardHtml('copas',data.copas[5]);
   bindFav($('#featured'));
 
-  /* ---------- Pesquisa com abas ---------- */
+  /* Pesquisa com abas  */
   var kind='jogadores';
   function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
   function renderResults(){
@@ -144,7 +144,7 @@
   $('#q').addEventListener('input',renderResults);$('#onlyFav').addEventListener('change',renderResults);
   renderResults();
 
-  /* ---------- Páginas Times e Jogadores ---------- */
+  /*  Páginas Times e Jogadores  */
   var posMap={'Ponta-direita':'Atacante','Lateral-direito':'Defensor','Meia':'Meio-campista'};
   function posOf(it){var p=it.s.split(' · ')[0];return posMap[p]||p}
   function regOf(it){return /Espanha|Argentina/.test(it.s)?'Internacional':'Brasil'}
@@ -163,7 +163,7 @@
   setupBrowse('clubes','times',['Brasil','Internacional'],regOf);
   setupBrowse('jogadores','jog',['Goleiro','Defensor','Meio-campista','Atacante'],posOf);
 
-  /* ---------- Carrossel ---------- */
+  /*  Carrossel  */
   var slides=$$('.slide'),idx=0,timer=null,paused=false,track=$('#track'),dots=$('#dots');
   slides.forEach(function(_,i){var b=document.createElement('button');b.className='dot';b.type='button';b.setAttribute('aria-label','Ir para o slide '+(i+1));b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
   function go(i){
@@ -194,7 +194,7 @@
   car.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(idx+(dx<0?1:-1));sx=null});
   go(0);
 
-  /* ---------- Formulários ---------- */
+  /*  Formulários */
   function setErr(input,msgEl,msg){msgEl.textContent=msg;if(msg)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid')}
   var mailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   $('#contactForm').addEventListener('submit',function(e){
@@ -225,7 +225,7 @@
   $('#logout').addEventListener('click',function(){user=null;try{localStorage.removeItem('af-user')}catch(e){}renderUser();$('#lMail').focus()});
   $('#showPass').addEventListener('click',function(){var p=$('#lPass'),on=p.type==='password';p.type=on?'text':'password';this.textContent=on?'Ocultar':'Mostrar';this.setAttribute('aria-pressed',on)});
 
-  /* ---------- Rotas por hash ---------- */
+  /*  Rotas por hash */
   var titles={inicio:'Início',times:'Times',jogadores:'Jogadores',pesquisa:'Pesquisa',contato:'Contato',login:'Entrar',acessibilidade:'Contraste das cores'};
   function route(){
     var h=(location.hash||'#inicio').slice(1);if(!titles[h])h='inicio';

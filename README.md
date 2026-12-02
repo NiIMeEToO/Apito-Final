@@ -23,3 +23,29 @@ Abra `index.html` no navegador.
 12.	Análise de contraste. A tela “Contraste das cores” calcula a luminância relativa de cada par de cores do tema ativo e mostra a razão e o resultado em AA e AAA.
 13.	Responsividade. Usei grid com auto-fill, flex-wrap e uma regra para telas de até 760 px, que empilha as colunas.
 14.	Publicação. Subi os arquivos ao GitHub em commits por etapa e ativei o GitHub Pages na branch main.
+
+# Apito Final
+
+Apito Final ("Final Whistle") is a football website with a home screen, carousel, cards, team and player lists, tabbed search, contact, login, and an accessibility panel. It was built with plain HTML, CSS, and JavaScript, with no frameworks.
+## How to open
+Open `index.html` in your browser.
+
+## Files
+- `index.html`: structure of the screens
+- `style.css`: colors (variables), layout, and light/dark themes
+- `script.js`: routes, search, carousel, forms, and accessibility
+# Step-by-step construction:
+1. Planning. I chose the theme (football) and listed the required items from the assignment: cards, search tabs, a contact form, carousel, images, explanatory cards, light and dark modes, footer, login, and accessibility panel.
+2. Color palette. I defined pitch green, card yellow, and greenish neutrals, with their own values for dark mode, and measured the contrast of each pair using the WCAG formula. 
+3. CSS variables. I declared all colors as variables (--bg, --fg, --pitch, --card, and others) in the :root selector. No component uses a direct color code.
+4. Themes. Dark mode redefines the same variables inside :root[data-theme="dark"] and @media (prefers-color-scheme: dark). JavaScript writes data-theme on the html tag when the user chooses Light or Dark, and removes the attribute when they choose System.
+5. Structure and screens. I made each screen a div with the class view. The route() function reads location.hash, shows only the matching screen using the hidden attribute, and marks the current menu item.
+6. Cards and data. I stored players, clubs, and World Cups in JavaScript lists. The cardHtml() function generates the card for each item, and adding an item takes just one line in the list.
+7. Search, tabs, and filters. The tabs use role="tab" and the arrow keys. The search removes accents with normalize('NFD'), filters the list on every keystroke, and updates the counter. The Teams and Players screens use filter buttons.
+8. Favorites. The favorite button saves the list to localStorage, inside a try/catch so nothing breaks if the browser blocks storage.
+9. Carousel. The four slides sit side by side in a strip, and JavaScript shifts the strip with translateX. I included arrows, dots, pause, keyboard support, and swipe on mobile. The images are SVGs drawn in the code itself.
+10. Forms. Contact and login use the submit event with preventDefault(). Validation shows the error below the field and moves focus to the first invalid field. No data is sent to a server.
+11. Accessibility panel. It includes theme, font size (from 80% to 150%, via a scale variable), high contrast, larger spacing, and reduced motion. The choices are saved in the browser. 
+12. Contrast analysis. The “Color contrast” screen calculates the relative luminance of each color pair in the active theme and shows the ratio and the AA and AAA results.
+13. Responsiveness. I used grid with auto-fill, flex-wrap, and a rule for screens up to 760 px that stacks the columns.   
+14. Publishing. I uploaded the files to GitHub in step-by-step commits and enabled GitHub Pages on the main branch.
